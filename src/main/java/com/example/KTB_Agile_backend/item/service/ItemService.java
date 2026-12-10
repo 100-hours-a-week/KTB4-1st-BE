@@ -94,7 +94,7 @@ public class ItemService {
 		Image thumbnailImage = images.get(0);
 		thumbnailImage.setThumbnailObjectKey(request.thumbnailObjectKey());
 
-		String keyword = moderationCheckService.consumeForItem(
+		String keyword = request.moderationCheckId() == null ? null : moderationCheckService.consumeForItem(
 				userId,
 				request.moderationCheckId(),
 				request.title(),
